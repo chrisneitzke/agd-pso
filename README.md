@@ -64,8 +64,9 @@ the released data carries both and the comparisons use `FitnessCommon`.
 All reported results use the dispersion-based vision radius, Equation (6) of
 the article, which is what `VISION_RADIUS_MODE <- "sd"` selects in `config.R`.
 The box-based radius of Equation (5) is retained as an ablation arm; under it
-the density indicator saturates within the first twenty generations and the
-adaptive rate sits at its floor for more than 97% of the run.
+the density indicator saturates within about thirty generations, and the
+adaptive rate sits at its floor for 96.6% to 99.3% of the run
+(`data/trajectories_G02.csv` and `data/trajectories_G07.csv`).
 
 The results of the revision were executed on Google Colab Pro+ instances
 (Intel Xeon at 2.20 GHz, 2 vCPUs, Linux, R 4.6.2).

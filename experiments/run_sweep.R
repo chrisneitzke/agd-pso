@@ -6,7 +6,7 @@
 #    run_sweep.R
 #
 # Description:
-#    Driver for the revision experiments (E0, E1, E2, E3, E5, E6, E7).
+#    Driver for the revision experiments (E0 to E3 and E5 to E11).
 #
 #    Four properties matter here and none of them is optional:
 #
@@ -33,7 +33,7 @@
 # Usage:
 #    Rscript experiments/run_sweep.R <sweep> [--out DIR] [--runs N]
 #
-#    <sweep>   E0 | E1 | E2 | E3 | E5 | E6 | E7
+#    <sweep>   E0 | E1 | E2 | E3 | E5 | E6 | E7 | E8 | E9 | E10 | E11
 #    --out     output directory (default: results/sweeps)
 #    --runs    repeats per configuration (default: 31)
 #    --benchmarks  E2 only: comma-separated problems (default: G06)
@@ -55,7 +55,7 @@ setwd(Sys.getenv("AGDPSO_ROOT", unset = "."))
 args <- if(exists("SWEEP_ARGS", inherits = TRUE)) SWEEP_ARGS else commandArgs(trailingOnly = TRUE)
 
 if(length(args) < 1){
-  stop("usage: Rscript experiments/run_sweep.R <E0|E1|E2|E3|E5|E6|E7> [--out DIR] [--runs N]")
+  stop("usage: Rscript experiments/run_sweep.R <E0|E1|E2|E3|E5|...|E11> [--out DIR] [--runs N]")
 }
 
 sweepName <- toupper(args[1])
@@ -293,6 +293,22 @@ buildJobs <- function(sweep){
         add(list(benchmark = bm, algorithm = alg, D = 20,
                  maxNFE = 100000), runsPerConfig)
       }
+    }
+  }
+
+  else if(sweep == "E8"){
+    # The 2x2 component ablation of E5, on G02 at D = 20, the problem that
+    # E7 adds to the suite.
+    variants <- list(
+      list(variant = "ga_fixed",      psoRefinement = FALSE, adaptiveMutation = FALSE),
+      list(variant = "ga_density",    psoRefinement = FALSE, adaptiveMutation = TRUE),
+      list(variant = "hybrid_fixed",  psoRefinement = TRUE,  adaptiveMutation = FALSE),
+      list(variant = "hybrid_density",psoRefinement = TRUE,  adaptiveMutation = TRUE)
+    )
+    for(v in variants){
+      add(c(list(benchmark = "G02", algorithm = "AGDPSO", D = 20,
+                 maxNFE = 100000), v),
+          runsPerConfig)
     }
   }
 
