@@ -38,6 +38,9 @@ one or two significant figures.
 | `tables.R` | Tables 3 to 9 of the body and Tables S2 to S5 of the supplementary material |
 | `figures.R` | Figures 1a to 1d and 2a, 2b |
 
+A copy of the tables, as these scripts write them with R 4.6.2, is kept in
+`data/summaries/`, so a run can be compared with it file by file.
+
 Table 1 (asymptotic complexity) and Table 2 (parameter values) are not derived
 from data and are not produced here. Table 10 summarises verdicts that Tables
 3 and 4 establish.

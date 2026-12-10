@@ -20,7 +20,7 @@ elitism rule, and reports what each mechanism contributes.
 | `core/` | population, individual and counters |
 | `experiments/` | the sweeps that produce the data, and the trajectory runner |
 | `reproduce/` | **rebuilds the tables and figures of the article from the released data** |
-| `data/` | **the released per-run data**, with a README and a checksum for every file |
+| `data/` | **the released per-run data**, with a README, a checksum for every file and the aggregated summaries behind the tables |
 | `colab/` | the notebook that runs the sweeps on Google Colab |
 | `REVISION.md` | what changed in the code for the revision, and why |
 | `tests/` | unit tests, including known solutions for the benchmarks |

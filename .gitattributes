@@ -2,3 +2,4 @@
 # checksums in data/README.md hold after a checkout (no end-of-line
 # conversion, whatever core.autocrlf says).
 data/*.csv -text
+data/summaries/*.csv -text

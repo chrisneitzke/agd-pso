@@ -32,6 +32,11 @@ before any analysis.
 | `trajectories_G02.csv` | Per-generation density, mutation rate, diversity and feasible fraction on G02 | Figure 1a, 1b, 1c |
 | `trajectories_G07.csv` | Per-generation trajectories on G07 | Figure 1d |
 
+`summaries/` holds the aggregated summaries behind the tables: one CSV per
+table of the article that is derived from data (Tables 3 to 9 and S2 to S5), as
+`Rscript reproduce/run_all.R --data data --only tables` writes them with R 4.6.2.
+Other versions of R can differ in the last digits of the smallest p-values.
+
 ## Key columns
 
 | Column | Meaning |
