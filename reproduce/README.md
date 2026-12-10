@@ -7,12 +7,12 @@ optimizer.
 ## Running them
 
 ```
-Rscript reproduce/run_all.R --data /path/to/agd-pso-data
+Rscript reproduce/run_all.R --data data
 ```
 
 | Option | Meaning |
 | --- | --- |
-| `--data` | directory holding the released per-run CSV files. Required. |
+| `--data` | directory holding the released per-run CSV files, `data` in this repository. Required. |
 | `--out` | where to write; default `reproduce/output` |
 | `--only` | `tables` or `figures`; default both |
 
@@ -72,10 +72,9 @@ tables cell by cell should simply know they are not on the same footing.
 
 ## The data
 
-The per-run data is published as a separate package, `agd-pso-data`, with its
-own README mapping each file to the tables and figures it backs, and a
-checksum for every file. These scripts expect the file names that package
-uses.
+The per-run data is in `data/` at the root of the repository, with its own
+README mapping each file to the tables and figures it backs, and a checksum
+for every file. These scripts expect the file names used there.
 
 Rows whose `Variant` begins with `drift_` are the stability probes: one fixed
 configuration re-run at the start, the midpoint and the end of each sweep, so

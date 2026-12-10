@@ -1,0 +1,15 @@
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Notebook and operating-system clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Output written by the scripts. The released data lives in data/.
+reproduce/output/
+results/
+out/

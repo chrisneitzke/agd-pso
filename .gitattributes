@@ -1,0 +1,4 @@
+# Keep the released data byte for byte on every platform, so that the
+# checksums in data/README.md hold after a checkout (no end-of-line
+# conversion, whatever core.autocrlf says).
+data/*.csv -text
