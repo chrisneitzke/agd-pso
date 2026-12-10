@@ -95,3 +95,8 @@ are not the code behind any figure in the current article. Use `reproduce/`.
 The code, per-run results and figures that accompanied the manuscript as
 originally submitted are preserved under the tag
 [`v1.0-submitted`](https://github.com/chrisneitzke/agd-pso/tree/v1.0-submitted).
+
+## License
+
+The code and data in this repository are released under the MIT License; see
+`LICENSE`. The license also covers the earlier tagged versions.
