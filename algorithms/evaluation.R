@@ -337,7 +337,8 @@ updateComparableBests <- function(population){
 
       if(is.na(population$targetNFE) &&
          !is.null(population$benchmark) &&
-         !is.null(population$benchmark$knownOptimum)){
+         !is.null(population$benchmark$knownOptimum) &&
+         !is.na(population$benchmark$knownOptimum)){
 
         target <-
           population$benchmark$knownOptimum +
