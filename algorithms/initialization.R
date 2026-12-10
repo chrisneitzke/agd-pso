@@ -65,8 +65,11 @@ initializePopulation <- function(benchmark,
   
   population <- createPopulation(
     popSize   = populationSize,
-    dimension = benchmark$dimension
+    dimension = benchmark$dimension,
+    benchmark = benchmark
   )
+
+  population$runStartTime <- Sys.time()
   
   for (i in seq_len(populationSize)) {
     

@@ -21,6 +21,17 @@
 # Creates one offspring using GA operators and PSO intensification.
 ###############################################################################
 
+###############################################################################
+# Timing is optional: when core/timers.R has not been sourced these become
+# no-ops, so the algorithm runs unchanged for callers that do not need
+# per-stage figures.
+###############################################################################
+
+if(!exists("timerStart")){
+  timerStart <- function(...) invisible(NULL)
+  timerStop  <- function(...) invisible(NULL)
+}
+
 createHybridChild <- function(population,
                               benchmark,
                               eliteMask){
@@ -46,7 +57,10 @@ createHybridChild <- function(population,
     eliteMask[offspring$parent1Index] ||
     eliteMask[offspring$parent2Index]
   
-  if(eliteParent){
+  useRefinement <-
+    if(exists("USE_PSO_REFINEMENT")) isTRUE(USE_PSO_REFINEMENT) else TRUE
+
+  if(eliteParent && useRefinement){
     
     #########################################################################
     # The offspring is initialized as a PSO particle using the
@@ -160,13 +174,42 @@ createNextGenerationHybrid <- function(population,
   newPopulation$historyViolation <- population$historyViolation
   newPopulation$historyDiversity <- population$historyDiversity
   newPopulation$historyMutationRate <- population$historyMutationRate
+  newPopulation$historyDensity       <- population$historyDensity
+  newPopulation$historyFeasible      <- population$historyFeasible
+  newPopulation$historyBestCommon    <- population$historyBestCommon
+
+  ###########################################################################
+  # Carry the run-level records
+  #
+  # See the matching block in ga.R: without this the rebuilt population
+  # starts with globalBestFitness at Inf and the record is reset every
+  # generation, which is not what PSO does with its single persistent
+  # population. Carrying them gives the three algorithms one semantics.
+  ###########################################################################
+
+  newPopulation$globalBest        <- population$globalBest
+  newPopulation$globalBestFitness <- population$globalBestFitness
+
+  newPopulation$globalBestFeasible          <- population$globalBestFeasible
+  newPopulation$globalBestFeasibleObjective <- population$globalBestFeasibleObjective
+  newPopulation$globalBestFeasibleNFE       <- population$globalBestFeasibleNFE
+  newPopulation$targetNFE                  <- population$targetNFE
+  newPopulation$targetTime                 <- population$targetTime
+  newPopulation$runStartTime               <- population$runStartTime
+  newPopulation$benchmark                  <- population$benchmark
+
+  newPopulation$globalBestCommon        <- population$globalBestCommon
+  newPopulation$globalBestCommonFitness <- population$globalBestCommonFitness
+  newPopulation$globalBestCommonNFE     <- population$globalBestCommonNFE
+
+  newPopulation$visionRadius <- population$visionRadius
   
   ###########################################################################
   # Elitism
   ###########################################################################
   
   newPopulation$individuals[[1]] <-
-    cloneIndividual(population$best)
+    cloneIndividual(selectElite(population))
   
   newPopulation$individuals[[1]]$id <- 1
   
@@ -251,16 +294,37 @@ optimizeAGDPSO <- function(benchmark,
     # Adaptive mutation (GSO-inspired)
     #########################################################################
     
-    population <-
-      computePopulationDensity(
-        population,
-        benchmark
-      )
-    
-    population <-
-      adaptMutationRate(
-        population
-      )
+    useAdaptive <-
+      if(exists("USE_ADAPTIVE_MUTATION")) isTRUE(USE_ADAPTIVE_MUTATION) else TRUE
+
+    if(useAdaptive){
+
+      timerStart("diversity")
+
+      population <-
+        computePopulationDensity(
+          population,
+          benchmark
+        )
+
+      timerStop("diversity")
+
+      population <-
+        adaptMutationRate(
+          population
+        )
+
+    } else {
+
+      # No diversity estimation at all: this arm of the ablation pays none
+      # of the O(N^2 D) cost, which is the point of running it.
+      population$mutationRate <-
+        if(exists("MUTATION_FIXED")) MUTATION_FIXED else MUTATION_MIN
+
+      population$densityMean  <- NA
+      population$visionRadius <- NA
+
+    }
     
     
     #cat(  population$generation,  population$densityMean,   population$mutationRate,"\n" )
@@ -270,23 +334,31 @@ optimizeAGDPSO <- function(benchmark,
     # Hybrid generation
     #########################################################################
     
+    timerStart("variation")
+
     population <-
       createNextGenerationHybrid(
         population,
         benchmark
       )
+
+    timerStop("variation")
     
     #########################################################################
     # Evaluation
     #########################################################################
     
+    timerStart("evaluation")
+
     population <-
       evaluatePopulation(
         population = population,
         benchmark = benchmark,
         maxNFE = maxNFE
       )
-    
+
+    timerStop("evaluation")
+
   }
   
   return(population)

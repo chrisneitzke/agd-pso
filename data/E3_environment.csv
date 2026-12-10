@@ -1,0 +1,3 @@
+"Label","Timestamp","CPUModel","CPUs","RVersion","Platform","Hostname"
+"start","2026-12-08T13:06:31+0000","Intel(R) Xeon(R) CPU @ 2.20GHz","2","R version 4.6.2 (2026-10-29)","x86_64-pc-linux-gnu","f990f5501d27"
+"end","2026-12-08T13:34:30+0000","Intel(R) Xeon(R) CPU @ 2.20GHz","2","R version 4.6.2 (2026-10-29)","x86_64-pc-linux-gnu","f990f5501d27"

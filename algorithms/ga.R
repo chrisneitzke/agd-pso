@@ -238,13 +238,45 @@ createNextGeneration <- function(population,
   newPopulation$historyMean <- population$historyMean
   newPopulation$historyViolation <- population$historyViolation
   newPopulation$historyDiversity <- population$historyDiversity
+  newPopulation$historyMutationRate <- population$historyMutationRate
+  newPopulation$historyDensity       <- population$historyDensity
+  newPopulation$historyFeasible      <- population$historyFeasible
+  newPopulation$historyBestCommon    <- population$historyBestCommon
+
+  ###########################################################################
+  # Carry the run-level records
+  #
+  # Without this the population rebuilt here starts with globalBestFitness
+  # at Inf, so the "global" best is silently reset every generation and ends
+  # up meaning the best of the LAST generation only. PSO keeps one
+  # population object for the whole run and so does not reset it, which left
+  # the same reported column meaning two different things depending on the
+  # algorithm. Carrying the records makes the three comparable.
+  ###########################################################################
+
+  newPopulation$globalBest        <- population$globalBest
+  newPopulation$globalBestFitness <- population$globalBestFitness
+
+  newPopulation$globalBestFeasible          <- population$globalBestFeasible
+  newPopulation$globalBestFeasibleObjective <- population$globalBestFeasibleObjective
+  newPopulation$globalBestFeasibleNFE       <- population$globalBestFeasibleNFE
+  newPopulation$targetNFE                  <- population$targetNFE
+  newPopulation$targetTime                 <- population$targetTime
+  newPopulation$runStartTime               <- population$runStartTime
+  newPopulation$benchmark                  <- population$benchmark
+
+  newPopulation$globalBestCommon        <- population$globalBestCommon
+  newPopulation$globalBestCommonFitness <- population$globalBestCommonFitness
+  newPopulation$globalBestCommonNFE     <- population$globalBestCommonNFE
+
+  newPopulation$visionRadius <- population$visionRadius
   
   ###########################################################################
   # Elitism
   ###########################################################################
   
   newPopulation$individuals[[1]] <-
-    cloneIndividual(population$best)
+    cloneIndividual(selectElite(population))
   
   newPopulation$individuals[[1]]$id <- 1
   
