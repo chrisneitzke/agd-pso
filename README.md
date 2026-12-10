@@ -66,7 +66,9 @@ the article, which is what `VISION_RADIUS_MODE <- "sd"` selects in `config.R`.
 The box-based radius of Equation (5) is retained as an ablation arm; under it
 the density indicator saturates within about thirty generations, and the
 adaptive rate sits at its floor for 96.6% to 99.3% of the run
-(`data/trajectories_G02.csv` and `data/trajectories_G07.csv`).
+(`data/trajectories_G02.csv` and `data/trajectories_G07.csv`). To rerun that arm,
+set `VISION_RADIUS_MODE <- "fixed"` in `config.R` before running E5;
+`data/README.md` gives the command behind every data file.
 
 The results of the revision were executed on Google Colab Pro+ instances
 (Intel Xeon at 2.20 GHz, 2 vCPUs, Linux, R 4.6.2).
@@ -75,7 +77,9 @@ The results of the revision were executed on Google Colab Pro+ instances
 
 Base R. No packages beyond those that ship with R are needed, for the
 algorithm, the experiments or the reproduction scripts. Developed against
-R 4.6.2 and tested against R 4.3.3.
+R 4.6.2 and tested against R 4.3.3. With R 4.6.2, rerunning a sweep reproduces
+the published per-run rows bit for bit, timings aside; `data/README.md` gives
+the command behind every data file and what changes under other versions.
 
 ## A note on `analysis/`
 

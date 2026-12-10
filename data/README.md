@@ -65,6 +65,48 @@ run rather than one row per run, with columns `Generation`, `Density`,
 `trajectories_G02.csv` carries no `Benchmark` column; it is G02, which is
 identifiable from the data, since its feasible fraction is 1.000 at generation 0.
 
+## How each file was produced
+
+Every command runs from the root of the repository. A sweep writes
+`<sweep>_results.csv` to the directory given with `--out`; the files here are
+those outputs, renamed.
+
+| File | Command |
+| --- | --- |
+| `E0_baseline_G01_G06_G10.csv` | `Rscript experiments/run_sweep.R E0` |
+| `E1_population_sweep_fixed_budget.csv` | `Rscript experiments/run_sweep.R E1 --runs 5` |
+| `E2_population_sweep_fixed_generations.csv` | `Rscript experiments/run_sweep.R E2 --runs 5` |
+| `E2_population_sweep_fixed_generations_suite.csv` | `Rscript experiments/run_sweep.R E2 --runs 5 --benchmarks G01,G02,G07,G08,G09,G10,G12` |
+| `E3_dimension_sweep_run1.csv`, `E3_dimension_sweep_run2.csv` | `Rscript experiments/run_sweep.R E3 --runs 5`, in two separate sessions |
+| `E5_ablation_dispersion_radius_G01_G06_G10.csv` | `Rscript experiments/run_sweep.R E5` |
+| `E5_ablation_fixed_radius_G01_G06_G10.csv` | `Rscript experiments/run_sweep.R E5`, with `VISION_RADIUS_MODE <- "fixed"` in `config.R` |
+| `E6_elitism_G01_G06_G10.csv` | `Rscript experiments/run_sweep.R E6` |
+| `E7_baseline_G02.csv` | `Rscript experiments/run_sweep.R E7` |
+| `E8_ablation_G02.csv` | `Rscript experiments/run_sweep.R E8` |
+| `E9_G07_G08.csv` | `Rscript experiments/run_sweep.R E9` |
+| `E10_G09_G12.csv` | `Rscript experiments/run_sweep.R E10` |
+| `E11_approximately_equal_time.csv` | `Rscript experiments/run_sweep.R E11` |
+| `trajectories_G02.csv`, `trajectories_G07.csv` | `Rscript experiments/run_trajectories.R --benchmark G02`, and the same with `G07` |
+
+Each run is seeded with its run index, so a sweep rerun with the same options
+reproduces the published rows. With R 4.6.2, the version that produced the
+data, one repeat of every sweep in the table except E11 (for the seven-problem
+E2 file, on G08), and of both trajectory runs, was rerun from a clean clone of
+the repository and matched the published rows bit for bit in every column
+except the timings (`TimeSeconds`, the three stage timers and `TargetTime`).
+
+Other versions of R can round the last bit of some operations differently, and
+over a long run that is enough for a trajectory to drift. Under R 4.3.3 the
+final results (`FitnessCommon`, `FeasibleObjective`, `FinalViolation` and the
+counts) still matched to at least 14 significant digits, but in some runs on
+G02, G06, G08 and G09 the diagnostic columns `MeanMutationRate`,
+`FinalDiversity` and `FeasibleNFE` differed. None of the tables or figures that
+`reproduce/` regenerates reads those three columns.
+
+E11 is the exception by design: before running, it calibrates the GA and PSO
+budgets against the cost per evaluation measured on the machine that runs it,
+so its budgets, and with them its results, depend on that machine.
+
 ## Checksums
 
 | File | MD5 | Rows |
