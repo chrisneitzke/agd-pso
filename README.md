@@ -20,21 +20,24 @@ elitism rule, and reports what each mechanism contributes.
 | `core/` | population, individual and counters |
 | `experiments/` | the sweeps that produce the data, and the trajectory runner |
 | `reproduce/` | **rebuilds the tables and figures of the article from the released data** |
+| `data/` | **the released per-run data**, with a README and a checksum for every file |
+| `colab/` | the notebook that runs the sweeps on Google Colab |
+| `REVISION.md` | what changed in the code for the revision, and why |
 | `tests/` | unit tests, including known solutions for the benchmarks |
 | `analysis/` | plotting and export code of the submitted version, superseded; see below |
 
 ## Two different things you may want to do
 
 **Regenerate the tables and figures** of the article from the released per-run
-data. This is reading and arithmetic: it takes seconds, needs no optimizer run,
-and reproduces the published numbers exactly.
+data in `data/`. This is reading and arithmetic: it takes seconds, needs no
+optimizer run, and reproduces the published numbers exactly.
 
 ```
-Rscript reproduce/run_all.R --data /path/to/agd-pso-data
+Rscript reproduce/run_all.R --data data
 ```
 
-See `reproduce/README.md`. The per-run data is published as a separate
-package; the repository does not carry it.
+See `reproduce/README.md`. `data/README.md` maps each file to the tables and
+figures it backs and gives a checksum for every file.
 
 **Re-run and re-time the optimization**, which produces that data in the first
 place. This takes hours and will not reproduce the timing constants on a
@@ -81,3 +84,9 @@ and whose quantity was mis-specified: the recorded series was the penalized
 value at the time of evaluation rather than the best value found so far, which
 is why those curves rose under minimization. They are kept for provenance and
 are not the code behind any figure in the current article. Use `reproduce/`.
+
+## The submitted version
+
+The code, per-run results and figures that accompanied the manuscript as
+originally submitted are preserved under the tag
+[`v1.0-submitted`](https://github.com/chrisneitzke/agd-pso/tree/v1.0-submitted).

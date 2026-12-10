@@ -2,11 +2,12 @@
 
 Estas três varreduras respondem à pergunta do Revisor 2 sobre a análise de
 complexidade: como o tempo de execução cresce com o tamanho da população e com
-a dimensão. **Elas precisam rodar na i5-12500**, a mesma máquina dos resultados
-publicados, para os tempos da revisão terem a mesma procedência dos do artigo.
+a dimensão. **Rode as três na mesma máquina**, para os tempos terem todos a
+mesma procedência. Os tempos do artigo revisado foram medidos em instâncias
+Google Colab Pro+ (Intel Xeon @ 2.20 GHz, 2 vCPUs, Linux, R 4.6.2); o notebook
+`colab/AGD_PSO_revision.ipynb` roda as mesmas varreduras lá.
 
-As demais varreduras (E0, E5, E6, E7) já estão rodando no Colab. Não rode essas
-aqui, mesmo que o código delas esteja neste pacote.
+As demais varreduras (E0 e da E5 em diante) não fazem parte deste roteiro.
 
 ## Como rodar, no RStudio
 
@@ -31,8 +32,8 @@ Quem preferir linha de comando pode usar, da pasta do projeto:
 Rscript experiments\run_sweep.R E1 --runs 5 --out results\timing\E1
 ```
 
-Requisitos: R 4.5.3, o mesmo do artigo. O código usa apenas base R, não há
-pacote a instalar.
+Requisitos: R (o artigo revisado usou o R 4.6.2). O código usa apenas base R,
+não há pacote a instalar.
 
 ## Três cuidados, porque o que se mede aqui é tempo
 

@@ -41,8 +41,7 @@ only    <- getOpt("--only", "both")
 if(is.null(dataDir)){
   cat("Usage: Rscript reproduce/run_all.R --data <dir> [--out <dir>] [--only tables|figures]\n\n")
   cat("  --data must point at the directory holding the released per-run CSV\n")
-  cat("  files. The repository does not carry them; they are published as a\n")
-  cat("  separate data package.\n")
+  cat("  files: data/ at the root of the repository.\n")
   quit(status = 2)
 }
 
