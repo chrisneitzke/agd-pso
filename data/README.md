@@ -128,3 +128,9 @@ so its budgets, and with them its results, depend on that machine.
 | `E11_approximately_equal_time.csv` | `a026c9abe2042c117ad6b80d53c755d4` | 747 |
 | `trajectories_G02.csv` | `87e99310cadd96e172050a16fb5be824` | 30000 |
 | `trajectories_G07.csv` | `c0835afff1d4d8a0befc4bc644c070ed` | 30000 |
+
+## License
+
+These files are released under the Creative Commons Attribution 4.0
+International License (CC BY 4.0); see `LICENSE` in this directory. Please cite
+the article when you use them.

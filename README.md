@@ -98,5 +98,6 @@ originally submitted are preserved under the tag
 
 ## License
 
-The code and data in this repository are released under the MIT License; see
-`LICENSE`. The license also covers the earlier tagged versions.
+The code is released under the MIT License (`LICENSE`). The data in `data/`
+are released under the Creative Commons Attribution 4.0 International License,
+CC BY 4.0 (`data/LICENSE`). Both also cover the earlier tagged versions.
