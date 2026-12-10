@@ -43,6 +43,13 @@ Rscript experiments/run_sweep.R E1 --out results/sweeps
 | E5 | PSO refinement × adaptive mutation | everything else | which mechanism produces the gain |
 | E6 | elitism rule | everything else | the variant the convergence theorem assumes, against the published one |
 | E7 | G02 | — | an additional inequality-only problem |
+| E8 | PSO refinement × adaptive mutation, on G02 at D = 20 | everything else | the E5 ablation on the problem E7 adds |
+| E9 | algorithm, ablation arm and elitism rule, on G07 and G08 | N = 100, NFE = 1e5 | the three campaigns on the problems added in revision |
+| E10 | the same, on G09 and G12 | N = 100, NFE = 1e5 | the remaining inequality-constrained problems of G01 to G13 |
+| E11 | budgets scaled to equal expected time, on all eight problems | AGD-PSO at NFE = 1e5 | quality at equal time, and time to reach the target |
+
+E0 re-runs the comparison of the submitted version (GA, PSO and AGD-PSO on
+G01, G06 and G10) with the corrected run-level records.
 
 E1, E2 and E3 measure wall-clock time: run them one at a time with nothing
 else on the machine. E5, E6 and E7 do not, and can run in parallel.
@@ -92,7 +99,7 @@ algorithm.
 **`core/population.R`** — `selectElite()`, so the feasibility-preserving rule
 the convergence theorem assumes can be run from the same code path.
 
-## One decision to make before reporting timings
+## Vectorising the distance computation
 
 Computing the pairwise distances with `stats::dist` instead of an R-level
 double loop changed the cost profile substantially:
@@ -109,8 +116,10 @@ What changed is the constant, and with it the claim that diversity estimation
 dominates the *measured* per-generation cost at N = 100. That claim was partly
 an artefact of interpreter overhead rather than of the complexity.
 
-Either implementation can be reported, but it has to be one of them, and the
-text has to match whichever is run.
+The revised article reports the vectorised implementation, the one in this
+repository. The figures in the table above were measured before the sweeps
+were run; the sweep reported in the article gives 1.46 for AGD-PSO / GA on
+G01 at N = 100 (Table 7).
 
 ## Tests
 
